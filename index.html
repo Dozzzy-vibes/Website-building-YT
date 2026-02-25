@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeldra — Your strategic ally for a truly profitable business</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #07001f;
+      --white: #ffffff;
+      --purple: #6e45ff;
+      --green: #3dfd98;
+      --purple-200: #c6b5ff;
+      --purple-100: #e3dbff;
+      --purple-300: #a990ff;
+      --green-300: #8dfdc3;
+      --violet: #e4c5fc;
+      --dark-blue: #080024;
+      --neutral-lighter: #9895a1;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      letter-spacing: 0.3px;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Syne', Arial, sans-serif; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,0,31,0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1160px; margin: 0 auto;
+      padding: 0 28px;
+      height: 66px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+      color: white; text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      font-size: 0.875rem; font-weight: 400;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-signin {
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      font-size: 0.875rem; transition: color 0.2s;
+    }
+    .nav-signin:hover { color: white; }
+
+    /* Buttons */
+    .btn-purple {
+      background: var(--purple);
+      color: white; text-decoration: none;
+      padding: 11px 22px; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: 0.875rem; letter-spacing: 0.2px;
+      border: none; cursor: pointer; display: inline-block;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-purple:hover { background: #5c32ff; transform: translateY(-1px); }
+    .btn-purple:active { transform: translateY(0); }
+    .btn-outline {
+      background: transparent; color: white; text-decoration: none;
+      padding: 11px 22px; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: 0.875rem; letter-spacing: 0.2px;
+      border: 1px solid rgba(255,255,255,0.22); cursor: pointer; display: inline-block;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-1px); }
+    .btn-green {
+      background: var(--green); color: var(--black); text-decoration: none;
+      padding: 11px 22px; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: 0.875rem; display: inline-block;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-green:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* Tag/badge */
+    .tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(110,69,255,0.13);
+      border: 1px solid rgba(110,69,255,0.35);
+      border-radius: 100px; padding: 5px 14px;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--purple-200); letter-spacing: 0.4px;
+    }
+    .tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--purple); display: inline-block; flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 130px 28px 100px;
+      overflow: hidden;
+    }
+    .hero-orb-wrap {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-orb {
+      width: 580px; height: 580px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 38%,
+        rgba(140,90,255,0.85) 0%,
+        rgba(110,69,255,0.55) 25%,
+        rgba(61,253,152,0.30) 52%,
+        transparent 70%);
+      filter: blur(72px);
+      transform: translateY(-70px);
+    }
+    .hero-orb-2 {
+      position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(61,253,152,0.32) 0%, transparent 65%);
+      filter: blur(55px);
+      transform: translate(140px, 70px);
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .hero-fade {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+      background: linear-gradient(to top, var(--black), transparent);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 3.9rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.03em; margin: 0 0 22px;
+    }
+    .gradient-text {
+      background: linear-gradient(130deg, #fff 10%, var(--purple-200) 55%, var(--green) 95%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.0625rem; line-height: 1.75;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px; margin: 0 auto 40px;
+    }
+    .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-ctas .btn-purple, .hero-ctas .btn-outline { font-size: 0.9375rem; padding: 13px 26px; }
+
+    /* Sections */
+    .section { padding: 90px 28px; max-width: 1160px; margin: 0 auto; }
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); max-width: 1160px; margin: 0 auto; }
+
+    /* Metric card */
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px; padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+    .card-label {
+      font-size: 0.72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--neutral-lighter); margin-bottom: 10px;
+    }
+    .stat-value {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 2.25rem; line-height: 1.1;
+    }
+    .green-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(61,253,152,0.12);
+      border: 1px solid rgba(61,253,152,0.28);
+      border-radius: 100px; padding: 2px 9px;
+      font-size: 0.72rem; font-weight: 600; color: var(--green);
+    }
+    .bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin-top: 18px; }
+    .bar {
+      flex: 1; border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, var(--purple), rgba(61,253,152,0.8));
+      opacity: 0.65;
+    }
+    .progress-bar {
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px; height: 6px; overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--purple), var(--green));
+      border-radius: 100px;
+    }
+
+    /* Donut */
+    .donut-ring { transform-origin: 50% 50%; transform: rotate(-90deg); }
+
+    /* Steps */
+    .step-row {
+      display: grid; grid-template-columns: 110px 1fr; gap: 44px;
+      padding: 52px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      align-items: start;
+    }
+    .step-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+      color: rgba(255,255,255,0.10); line-height: 1;
+    }
+    .step-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .step-desc { color: rgba(255,255,255,0.52); line-height: 1.72; margin: 0; max-width: 500px; font-size: 0.9375rem; }
+
+    /* Profiles */
+    .profiles-bg { padding: 90px 28px; background: rgba(255,255,255,0.018); }
+    .profile-card {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px; padding: 36px;
+    }
+    .profile-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .profile-type {
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.8px;
+      margin-bottom: 14px;
+    }
+    .profile-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.01em; line-height: 1.3; }
+    .profile-desc { color: rgba(255,255,255,0.52); line-height: 1.72; margin: 0 0 28px; font-size: 0.9375rem; }
+
+    /* CTA image */
+    .cta-img {
+      border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #0d0730 0%, #12004a 100%);
+      border: 1px solid rgba(110,69,255,0.2);
+      aspect-ratio: 4/3; position: relative;
+    }
+    .cta-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      mix-blend-mode: luminosity; opacity: 0.72; display: block;
+    }
+    .cta-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(110,69,255,0.25) 0%, rgba(61,253,152,0.12) 100%);
+    }
+
+    /* Footer */
+    footer { background: var(--dark-blue); border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-inner { max-width: 1160px; margin: 0 auto; padding: 68px 28px 32px; }
+    .footer-col-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.8px;
+      color: rgba(255,255,255,0.3); margin-bottom: 20px; font-weight: 600;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.58); text-decoration: none;
+      font-size: 0.875rem; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px; margin-top: 60px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-1 { animation: fadeUp 0.75s ease forwards; }
+    .fade-2 { animation: fadeUp 0.75s 0.18s ease forwards; opacity: 0; }
+    .fade-3 { animation: fadeUp 0.75s 0.34s ease forwards; opacity: 0; }
+    .fade-4 { animation: fadeUp 0.75s 0.50s ease forwards; opacity: 0; }
+
+    /* Layouts */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .two-col-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    @media (max-width: 768px) {
+      .two-col, .two-col-cards { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+      .step-row { grid-template-columns: 80px 1fr; gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Yeldra</a>
+    <div class="nav-links">
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Resources</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="nav-signin">Sign in</a>
+      <a href="#" class="btn-purple">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb-wrap">
+    <div class="hero-orb"></div>
+    <div class="hero-orb-2"></div>
+  </div>
+  <div class="hero-dots"></div>
+  <div class="hero-fade"></div>
+
+  <div class="hero-content">
+    <div class="fade-1" style="margin-bottom: 24px;">
+      <span class="tag">
+        <span class="tag-dot"></span>
+        Strategic financial clarity
+      </span>
+    </div>
+
+    <h1 class="fade-2">
+      Your strategic ally for a truly<br>
+      <span class="gradient-text">profitable business</span>
+    </h1>
+
+    <p class="hero-sub fade-3">
+      Make better financial decisions, track your performance, and grow sustainably — without spending hours on your numbers.
+    </p>
+
+    <div class="hero-ctas fade-4">
+      <a href="#" class="btn-purple">Get started — it's free</a>
+      <a href="#" class="btn-outline">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAKE BETTER DECISIONS -->
+<div class="section">
+  <div class="two-col">
+    <!-- Left -->
+    <div>
+      <h2 style="font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 18px;">
+        Make better decisions, without spending hours on it
+      </h2>
+      <p style="color: rgba(255,255,255,0.58); line-height: 1.75; margin: 0 0 28px; font-size: 0.9375rem;">
+        Yeldra analyzes your finances in real time and surfaces insights that would normally take an accountant days to compile.
+      </p>
+      <a href="#" class="btn-purple" style="font-size: 0.875rem;">Explore features</a>
+    </div>
+    <!-- Right: metric cards -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="card">
+        <div class="card-label">Monthly revenue</div>
+        <div style="display: flex; align-items: flex-end; gap: 12px; margin-bottom: 4px;">
+          <div class="stat-value">12 560 €</div>
+          <div class="green-pill" style="margin-bottom: 7px;">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M4 1.5L7 6.5H1L4 1.5z" fill="currentColor"/></svg>
+            +12%
+          </div>
+        </div>
+        <div style="font-size: 0.78rem; color: rgba(255,255,255,0.35);">vs. last month</div>
+        <div class="bar-chart">
+          <div class="bar" style="height:42%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:38%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:85%"></div>
+          <div class="bar" style="height:67%"></div>
+          <div class="bar" style="height:90%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar" style="height:95%"></div>
+          <div class="bar" style="height:82%"></div>
+          <div class="bar" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Profit margin</div>
+        <div class="stat-value" style="color: var(--green); margin-bottom: 14px;">80%</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 80%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+          <span style="font-size: 0.75rem; color: rgba(255,255,255,0.35);">0%</span>
+          <span style="font-size: 0.75rem; color: rgba(255,255,255,0.35);">100%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART / VISUAL CLARITY -->
+<div class="section">
+  <div class="two-col">
+    <!-- Left: donut chart -->
+    <div class="card" style="padding: 36px; display: flex; flex-direction: column; align-items: center;">
+      <div style="font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-bottom: 28px; align-self: flex-start; letter-spacing: 0.5px;">Revenue breakdown</div>
+      <!-- Circumference 2π×78 ≈ 490.09 -->
+      <div style="position: relative; width: 190px; height: 190px;">
+        <svg viewBox="0 0 190 190" width="190" height="190">
+          <circle cx="95" cy="95" r="78" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="22"/>
+          <circle cx="95" cy="95" r="78" fill="none" stroke="#6e45ff" stroke-width="22"
+            stroke-dasharray="269.55 490.09" stroke-dashoffset="0" class="donut-ring"/>
+          <circle cx="95" cy="95" r="78" fill="none" stroke="#3dfd98" stroke-width="22"
+            stroke-dasharray="122.52 490.09" stroke-dashoffset="-269.55" class="donut-ring"/>
+          <circle cx="95" cy="95" r="78" fill="none" stroke="#e4c5fc" stroke-width="22"
+            stroke-dasharray="98.02 490.09" stroke-dashoffset="-392.07" class="donut-ring"/>
+        </svg>
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1;">42k €</div>
+          <div style="font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 3px;">Total</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 28px; width: 100%;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <div style="width: 10px; height: 10px; background: #6e45ff; border-radius: 3px; flex-shrink: 0;"></div>
+            <span style="font-size: 0.8125rem; color: rgba(255,255,255,0.68);">Products</span>
+          </div>
+          <span style="font-size: 0.8125rem; font-weight: 600;">55%</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <div style="width: 10px; height: 10px; background: #3dfd98; border-radius: 3px; flex-shrink: 0;"></div>
+            <span style="font-size: 0.8125rem; color: rgba(255,255,255,0.68);">Services</span>
+          </div>
+          <span style="font-size: 0.8125rem; font-weight: 600;">25%</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <div style="width: 10px; height: 10px; background: #e4c5fc; border-radius: 3px; flex-shrink: 0;"></div>
+            <span style="font-size: 0.8125rem; color: rgba(255,255,255,0.68);">Consulting</span>
+          </div>
+          <span style="font-size: 0.8125rem; font-weight: 600;">20%</span>
+        </div>
+      </div>
+    </div>
+    <!-- Right: text -->
+    <div>
+      <div class="tag" style="margin-bottom: 20px;"><span class="tag-dot"></span> Visual clarity</div>
+      <h2 style="font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 18px;">
+        Always know where your money comes from
+      </h2>
+      <p style="color: rgba(255,255,255,0.58); line-height: 1.75; margin: 0 0 28px; font-size: 0.9375rem;">
+        Visual dashboards give you a real-time picture of your revenue sources — no more guessing, no more spreadsheets.
+      </p>
+      <a href="#" class="btn-purple">Start free trial</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- THREE STEPS -->
+<div class="section">
+  <div style="max-width: 620px; margin-bottom: 64px;">
+    <div class="tag" style="margin-bottom: 20px;"><span class="tag-dot"></span> How it works</div>
+    <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin: 0;">
+      A three-step approach for clear financial management
+    </h2>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">01</div>
+    <div>
+      <h3 class="step-title">Connect your accounts</h3>
+      <p class="step-desc">Securely link your bank accounts and revenue streams in minutes. Yeldra syncs automatically and keeps your data always up to date.</p>
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">02</div>
+    <div>
+      <h3 class="step-title">Get actionable insights</h3>
+      <p class="step-desc">Our engine surfaces the metrics that matter most for your business type — so you can focus on growth, not on data.</p>
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">03</div>
+    <div>
+      <h3 class="step-title">Make confident decisions</h3>
+      <p class="step-desc">Use Yeldra's recommendations to set targets, adjust your spending, and build a sustainable, profitable business.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TWO PROFILES -->
+<div class="profiles-bg">
+  <div style="max-width: 1160px; margin: 0 auto;">
+    <div style="max-width: 680px; margin: 0 auto 60px; text-align: center;">
+      <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; margin: 0;">
+        Two profiles, one same ambition: to build a profitable and aligned business
+      </h2>
+    </div>
+    <div class="two-col-cards">
+      <!-- Solopreneur -->
+      <div class="profile-card">
+        <div class="profile-icon" style="background: rgba(110,69,255,0.18);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6e45ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="profile-type" style="color: var(--purple-200);">Solopreneur</div>
+        <h3 class="profile-title">You work alone and want a clear financial view</h3>
+        <p class="profile-desc">Freelancer, consultant, or independent professional — Yeldra adapts to your solo activity and gives you a clear picture of your profitability month after month.</p>
+        <a href="#" class="btn-purple" style="font-size: 0.875rem; padding: 11px 20px;">Start as Solopreneur</a>
+      </div>
+      <!-- Business owner -->
+      <div class="profile-card" style="border-color: rgba(61,253,152,0.15);">
+        <div class="profile-icon" style="background: rgba(61,253,152,0.1);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3dfd98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="profile-type" style="color: var(--green-300);">Business Owner</div>
+        <h3 class="profile-title">You lead a team and need to steer strategically</h3>
+        <p class="profile-desc">From SMEs to growing startups, Yeldra aggregates your financial data across teams and gives you the levers to maximize profitability.</p>
+        <a href="#" class="btn-green" style="font-size: 0.875rem; padding: 11px 20px;">Start as Business Owner</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA WITH PERSON -->
+<div class="section">
+  <div class="two-col">
+    <div>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 20px;">
+        Ready to make your business truly profitable?
+      </h2>
+      <p style="color: rgba(255,255,255,0.58); line-height: 1.75; margin: 0 0 36px; font-size: 1.0625rem;">
+        Join hundreds of entrepreneurs using Yeldra to gain financial clarity and grow with confidence.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="#" class="btn-purple" style="font-size: 0.9375rem; padding: 13px 26px;">Get started — it's free</a>
+        <a href="#" class="btn-outline" style="font-size: 0.9375rem; padding: 13px 26px;">Book a demo</a>
+      </div>
+    </div>
+    <div class="cta-img">
+      <img src="https://placehold.co/560x420/0d0730/6e45ff?text=+" alt="Entrepreneur using Yeldra">
+      <div class="cta-img-overlay"></div>
+      <!-- Floating stat -->
+      <div style="position: absolute; bottom: 24px; left: 24px; background: rgba(7,0,31,0.82); border: 1px solid rgba(110,69,255,0.3); border-radius: 12px; padding: 14px 18px; backdrop-filter: blur(12px);">
+        <div style="font-size: 0.68rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Monthly profitability</div>
+        <div style="font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--green);">+34%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid" style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px;">
+      <div>
+        <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 14px; letter-spacing: -0.5px;">Yeldra</div>
+        <p style="color: rgba(255,255,255,0.4); font-size: 0.875rem; line-height: 1.7; max-width: 270px; margin: 0 0 24px;">
+          Your strategic ally for a truly profitable business.
+        </p>
+        <div style="display: flex; gap: 10px;">
+          <a href="#" style="width: 34px; height: 34px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" style="width: 34px; height: 34px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-label">Product</div>
+        <div class="footer-links">
+          <a href="#">Features</a>
+          <a href="#">Pricing</a>
+          <a href="#">Integrations</a>
+          <a href="#">Changelog</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-label">Resources</div>
+        <div class="footer-links">
+          <a href="#">Blog</a>
+          <a href="#">Documentation</a>
+          <a href="#">Support</a>
+          <a href="#">Status</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-label">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Legal</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="font-size: 0.8125rem; color: rgba(255,255,255,0.28);">© 2025 Yeldra. All rights reserved.</div>
+      <div style="display: flex; gap: 20px;">
+        <a href="#" style="color: rgba(255,255,255,0.28); font-size: 0.8125rem; text-decoration: none; transition: color 0.2s;">Privacy</a>
+        <a href="#" style="color: rgba(255,255,255,0.28); font-size: 0.8125rem; text-decoration: none; transition: color 0.2s;">Terms</a>
+        <a href="#" style="color: rgba(255,255,255,0.28); font-size: 0.8125rem; text-decoration: none; transition: color 0.2s;">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
